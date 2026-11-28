@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: emogo-api
+    runtime: python
+    plan: free
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('EmoGo-HW12-source.zip').extractall('.')" && pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: emogo
+      - key: EXPORT_TOKEN
+        sync: false
+      - key: MAX_VLOG_BYTES
+        value: "10485760"
